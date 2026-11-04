@@ -21,6 +21,7 @@ export class HeaderComponent {
       { label: t.rubrics, route: '/rubrics' },
       { label: t.projects, route: '/projects' },
       { label: t.merch, route: '/merch' },
+      { label: t.podcast, route: '/podcast' },
       { label: t.contacts, route: '/contacts' },
     ];
   });

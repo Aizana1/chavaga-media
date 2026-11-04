@@ -6,6 +6,13 @@ export interface NavTranslations {
   projects: string;
   merch: string;
   contacts: string;
+  podcast: string;
+}
+
+export interface PodcastTranslations {
+  title: string;
+  description: string;
+  episodeLabel: string;
 }
 
 export interface AboutTranslations {
@@ -48,6 +55,7 @@ export interface Translations {
   projects: ProjectsTranslations;
   merch: MerchTranslations;
   contacts: ContactsTranslations;
+  podcast: PodcastTranslations;
 }
 
 export const TRANSLATIONS: Record<Language, Translations> = {
@@ -58,6 +66,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       projects: 'Наши проекты',
       merch: 'Мерч',
       contacts: 'Контакты',
+      podcast: 'Подкаст',
     },
     hero: {
       tagline: 'ТУВИНСКОЕ ФЕМ-МЕДИА\nДЛЯ ЧЕСТНЫХ РАЗГОВОРОВ\nО ВАЖНЫХ ВЕЩАХ',
@@ -101,6 +110,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       instagram: '@chavaga.media',
       telegram: '@chavaga_media',
     },
+    podcast: {
+      title: 'ПОДКАСТ',
+      description: 'Кыстың сөзү — подкаст тувинского фем-медиа Чавага, где мы говорим о жизни женщин, культуре и важных вещах.',
+      episodeLabel: 'Выпуск 1',
+    },
     about: {
       title: 'О НАС',
       body1: 'Чавага медиа – это сообщество тувин:ок, которым важно говорить о правах и свободах женщин и других уязвимых групп Тувы. Идея создать фем-сообщество для тувинок существовала давно, но именно 8 марта 2024 года мы запустили медиаплатформу Чавага Медиа.',
@@ -115,6 +129,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       projects: 'Төлевилелдеривис',
       merch: 'Мерч',
       contacts: 'Харылзаа',
+      podcast: 'Подкаст',
     },
     hero: {
       tagline: 'Чугула чүүлдер дугайында чугаалажыыр тыва кыстарга фем-медиа',
@@ -157,6 +172,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       body2: 'Бистиң социал четкилерге бижиттинип алыңар:',
       instagram: '@chavaga.media',
       telegram: '@chavaga_media',
+    },
+    podcast: {
+      title: 'ПОДКАСТ',
+      description: 'Кыстың сөзү — тыва кыстарның амыдыралы, культуразы болгаш чугула чүүлдер дугайында подкаст.',
+      episodeLabel: '1-ги үндүрүлге',
     },
     about: {
       title: 'БИСТИҢ ДУГАЙЫНДА',

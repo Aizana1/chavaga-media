@@ -15,6 +15,7 @@ import { CalendarComponent } from './pages/calendar/calendar.component';
 import { ShagaaCalendarComponent } from './pages/shagaa-calendar/shagaa-calendar.component';
 import { MerchComponent } from './pages/merch/merch.component';
 import { ContactsComponent } from './pages/contacts/contacts.component';
+import { PodcastComponent } from './pages/podcast/podcast.component';
 import { adminGuard } from './guards/admin.guard';
 
 export const routes: Routes = [
@@ -33,6 +34,7 @@ export const routes: Routes = [
   { path: 'merch/calendar', component: CalendarComponent },
   { path: 'merch/shagaa-calendar', component: ShagaaCalendarComponent },
   { path: 'merch', component: MerchComponent },
+  { path: 'podcast', component: PodcastComponent },
   { path: 'contacts', component: ContactsComponent },
   {
     path: 'admin/login',
