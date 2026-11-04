@@ -113,7 +113,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     podcast: {
       title: 'ПОДКАСТ',
       description: 'Кыстың сөзү — подкаст тувинского фем-медиа Чавага, где мы говорим о жизни женщин, культуре и важных вещах.',
-      episodeLabel: 'Выпуск 1',
+      episodeLabel: 'Выпуск 1. Знакомство: про тувинское женское движение',
     },
     about: {
       title: 'О НАС',
@@ -176,7 +176,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     podcast: {
       title: 'ПОДКАСТ',
       description: 'Кыстың сөзү — тыва кыстарның амыдыралы, культуразы болгаш чугула чүүлдер дугайында подкаст.',
-      episodeLabel: '1-ги үндүрүлге',
+      episodeLabel: `1-ги үндүрүлге \n"Таныштырылга: Тывада кыстар шимчээшкинниң дугайында"`,
     },
     about: {
       title: 'БИСТИҢ ДУГАЙЫНДА',
