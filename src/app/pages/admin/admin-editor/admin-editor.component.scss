@@ -30,6 +30,139 @@
   margin: 0;
 }
 
+// --- Tabs ---
+.editor__tabs {
+  display: flex;
+  gap: 4px;
+  padding: 12px 28px 0;
+  border-bottom: 1px solid rgba(76, 2, 99, 0.1);
+  background: #fff;
+}
+
+.editor__tab {
+  padding: 10px 20px;
+  border: none;
+  background: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--purple);
+  opacity: 0.45;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: opacity 0.15s, border-color 0.15s;
+
+  &:hover { opacity: 0.7; }
+
+  &--active {
+    opacity: 1;
+    border-bottom-color: var(--purple);
+  }
+}
+
+// --- Stats ---
+.stats {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 28px 60px;
+}
+
+.stats__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.stats__refresh {
+  padding: 8px 18px;
+  border: 1px solid rgba(76, 2, 99, 0.3);
+  border-radius: 8px;
+  background: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  color: var(--purple);
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover:not(:disabled) { background: var(--lilac-soft); }
+  &:disabled { opacity: 0.4; cursor: default; }
+}
+
+.stats__error,
+.stats__empty {
+  font-size: 14px;
+  opacity: 0.6;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.stats__month {
+  margin-bottom: 40px;
+}
+
+.stats__month-title {
+  font-family: 'NauryzRedKeds', sans-serif;
+  font-size: 26px;
+  font-weight: normal;
+  color: var(--purple);
+  margin: 0 0 20px;
+}
+
+.stats__section {
+  margin-bottom: 24px;
+}
+
+.stats__section-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin: 0 0 10px;
+}
+
+.stats__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(76, 2, 99, 0.08);
+
+  th {
+    text-align: left;
+    padding: 10px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--lilac-soft);
+    color: var(--purple);
+    opacity: 0.7;
+  }
+
+  td {
+    padding: 10px 16px;
+    border-top: 1px solid rgba(76, 2, 99, 0.07);
+  }
+
+  tr:hover td { background: var(--lilac-soft); }
+}
+
+.stats__url {
+  font-family: 'Courier New', monospace;
+  color: var(--purple);
+}
+
+.stats__count {
+  font-weight: 700;
+  color: var(--purple);
+  text-align: right;
+  width: 100px;
+}
+
 .editor__user {
   display: flex;
   align-items: center;

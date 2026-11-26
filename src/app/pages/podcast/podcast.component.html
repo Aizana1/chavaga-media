@@ -12,14 +12,27 @@
     <div class="podcast__content">
       <p class="podcast__description">{{ lang.translations().podcast.description }}</p>
 
-      <div class="podcast__episode">
-        <div class="podcast__episode-label">{{ lang.translations().podcast.episodeLabel }}</div>
-        <div class="podcast__player">
-          <audio controls class="podcast__audio">
-            <source src="assets/audio/podcast-ep1.mp3" type="audio/mpeg">
-          </audio>
-        </div>
-      </div>
+      <ul class="podcast__list">
+        <li
+          *ngFor="let ep of episodes; let i = index"
+          class="podcast__item"
+          [class.podcast__item--open]="openIndex === i"
+        >
+          <button class="podcast__item-header" (click)="toggle(i)">
+            <span class="podcast__item-num">{{ ep.number }}</span>
+            <span class="podcast__item-title">{{ episodeTitle(ep) }}</span>
+            <span class="podcast__item-arrow">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+
+          <div class="podcast__player-wrap" *ngIf="openIndex === i">
+            <audio controls class="podcast__audio" [src]="ep.url" autoplay></audio>
+          </div>
+        </li>
+      </ul>
     </div>
 
   </div>

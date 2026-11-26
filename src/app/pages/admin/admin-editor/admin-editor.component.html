@@ -7,7 +7,56 @@
     </div>
   </header>
 
-  <div class="editor__layout">
+  <!-- Навигация по вкладкам -->
+  <nav class="editor__tabs">
+    <button class="editor__tab" [class.editor__tab--active]="activeTab() === 'editor'" (click)="switchTab('editor')">Редактор</button>
+    <button class="editor__tab" [class.editor__tab--active]="activeTab() === 'stats'" (click)="switchTab('stats')">Статистика</button>
+  </nav>
+
+  <!-- Статистика -->
+  <div class="stats" *ngIf="activeTab() === 'stats'">
+    <div class="stats__toolbar">
+      <button class="stats__refresh" (click)="loadStats()" [disabled]="statsLoading()">
+        {{ statsLoading() ? 'Загрузка…' : '↻ Обновить' }}
+      </button>
+    </div>
+    <p class="stats__error" *ngIf="statsError()">{{ statsError() }}</p>
+    <p class="stats__empty" *ngIf="!statsLoading() && !statsError() && !statsData().length">
+      Данных пока нет. Статистика появится после первых посещений.
+    </p>
+
+    <div class="stats__month" *ngFor="let m of statsData()">
+      <h2 class="stats__month-title">{{ formatMonth(m.month) }}</h2>
+
+      <div class="stats__section">
+        <h3 class="stats__section-title">Страницы</h3>
+        <table class="stats__table">
+          <thead><tr><th>URL</th><th>Просмотры</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let row of sortedPages(m.pages)">
+              <td class="stats__url">{{ row.url }}</td>
+              <td class="stats__count">{{ row.count }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stats__section" *ngIf="sortedPodcast(m.podcast).length">
+        <h3 class="stats__section-title">Подкаст — прослушивания</h3>
+        <table class="stats__table">
+          <thead><tr><th>Эпизод</th><th>Включений</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let row of sortedPodcast(m.podcast)">
+              <td class="stats__url">{{ row.key }}</td>
+              <td class="stats__count">{{ row.count }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="editor__layout" *ngIf="activeTab() === 'editor'">
     <!-- Левая колонка: форма -->
     <section class="editor__form">
       <div class="editor__field">
@@ -178,5 +227,5 @@
         </ul>
       </div>
     </aside>
-  </div>
+  </div><!-- /editor__layout -->
 </div>

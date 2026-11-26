@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { AuthService } from '../../../services/auth.service';
 import { ArticleStoreService } from '../../../services/article-store.service';
+import { AnalyticsService, MonthlyStats } from '../../../services/analytics.service';
 import { Article } from '../../../models/article.model';
 import { RUBRIC_SLUGS } from '../../../data/rubrics.data';
 import { TRANSLATIONS } from '../../../models/translations';
@@ -30,6 +31,51 @@ export class AdminEditorComponent implements OnInit {
   private store = inject(ArticleStoreService);
   private router = inject(Router);
   private sanitizer = inject(DomSanitizer);
+  private analyticsService = inject(AnalyticsService);
+
+  // --- Вкладки ---
+  activeTab = signal<'editor' | 'stats'>('editor');
+
+  // --- Статистика ---
+  statsData = signal<MonthlyStats[]>([]);
+  statsLoading = signal(false);
+  statsError = signal('');
+
+  sortedPages(pages: Record<string, number>): { key: string; url: string; count: number }[] {
+    return Object.entries(pages)
+      .map(([key, count]) => ({ key, url: this.analyticsService.urlDisplay(key), count }))
+      .sort((a, b) => b.count - a.count);
+  }
+
+  sortedPodcast(podcast: Record<string, number>): { key: string; count: number }[] {
+    return Object.entries(podcast)
+      .map(([key, count]) => ({ key, count }))
+      .sort((a, b) => b.count - a.count);
+  }
+
+  formatMonth(month: string): string {
+    const [year, m] = month.split('-');
+    const months = ['Январь','Февраль','Март','Апрель','Май','Июнь',
+                    'Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+    return `${months[parseInt(m) - 1]} ${year}`;
+  }
+
+  async loadStats() {
+    this.statsLoading.set(true);
+    this.statsError.set('');
+    try {
+      this.statsData.set(await this.analyticsService.getAllStats());
+    } catch {
+      this.statsError.set('Не удалось загрузить статистику.');
+    } finally {
+      this.statsLoading.set(false);
+    }
+  }
+
+  switchTab(tab: 'editor' | 'stats') {
+    this.activeTab.set(tab);
+    if (tab === 'stats' && !this.statsData().length) this.loadStats();
+  }
 
   // 'video' исключаем — у этой рубрики своя страница без статей.
   rubricOptions = RUBRIC_SLUGS

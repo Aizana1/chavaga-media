@@ -6,6 +6,7 @@ import { filter, map, startWith } from 'rxjs';
 import { HeaderComponent } from './components/header/header.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { ImagePreloadService } from './services/image-preload.service';
+import { AnalyticsService } from './services/analytics.service';
 
 @Component({
   selector: 'app-root',
@@ -17,9 +18,15 @@ import { ImagePreloadService } from './services/image-preload.service';
 export class App {
   private router = inject(Router);
   private imagePreload = inject(ImagePreloadService);
+  private analytics = inject(AnalyticsService);
 
   constructor() {
     this.imagePreload.preloadAll();
+    this.router.events.pipe(
+      filter(e => e instanceof NavigationEnd),
+    ).subscribe(e => {
+      this.analytics.trackPageView((e as NavigationEnd).urlAfterRedirects);
+    });
   }
 
   currentRoute = toSignal(
