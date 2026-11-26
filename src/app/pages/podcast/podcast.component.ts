@@ -32,12 +32,16 @@ export class PodcastComponent {
   ];
 
   openIndex: number | null = null;
+  private trackedEpisodes = new Set<string>();
 
   toggle(i: number): void {
-    if (this.openIndex !== i) {
-      this.analytics.trackPodcastPlay(this.episodes[i].url);
-    }
     this.openIndex = this.openIndex === i ? null : i;
+  }
+
+  onPlay(ep: Episode): void {
+    if (this.trackedEpisodes.has(ep.url)) return;
+    this.trackedEpisodes.add(ep.url);
+    this.analytics.trackPodcastPlay(ep.url);
   }
 
   episodeTitle(ep: Episode): string {

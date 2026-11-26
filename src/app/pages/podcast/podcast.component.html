@@ -29,7 +29,7 @@
           </button>
 
           <div class="podcast__player-wrap" *ngIf="openIndex === i">
-            <audio controls class="podcast__audio" [src]="ep.url"></audio>
+            <audio controls class="podcast__audio" [src]="ep.url" (play)="onPlay(ep)"></audio>
           </div>
         </li>
       </ul>
